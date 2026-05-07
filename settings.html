@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiiWise - Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-teal-100 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <button onclick="location.href='profile.html'" class="text-slate-500 hover:text-teal-600 font-bold"><i class="fas fa-arrow-left mr-2"></i> Profile</button>
+            <span class="text-xl font-bold">Account Settings</span>
+            <div class="w-10"></div>
+        </div>
+    </nav>
+
+    <main class="max-w-2xl mx-auto px-6 py-12 fade-in">
+        <div class="mb-10">
+            <h1 class="text-3xl font-black text-slate-900 mb-2">Account Settings</h1>
+            <p class="text-slate-500">Manage your LexiiWise profile and application data.</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Change Username -->
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-xl">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Change Username</h3>
+                        <p class="text-xs text-slate-500">Current: <span class="user-name font-bold">Learner</span></p>
+                    </div>
+                </div>
+                <button onclick="changeUsername()" class="px-5 py-2 bg-teal-50 text-teal-600 rounded-xl font-bold text-sm hover:bg-teal-600 hover:text-white transition-all">Update</button>
+            </div>
+
+            <!-- Reset Progress -->
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-xl">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Reset Progress</h3>
+                        <p class="text-xs text-slate-500">Wipe all XP and lesson progress</p>
+                    </div>
+                </div>
+                <button onclick="resetProgress()" class="px-5 py-2 bg-amber-50 text-amber-600 rounded-xl font-bold text-sm hover:bg-amber-500 hover:text-white transition-all">Reset</button>
+            </div>
+
+            <!-- Delete Account -->
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center text-xl">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Delete Account</h3>
+                        <p class="text-xs text-slate-500">Permanently remove your data</p>
+                    </div>
+                </div>
+                <button onclick="deleteAccount()" class="px-5 py-2 bg-rose-50 text-rose-600 rounded-xl font-bold text-sm hover:bg-rose-500 hover:text-white transition-all">Delete</button>
+            </div>
+
+            <!-- Logout -->
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex items-center justify-between mt-8 border-t-4 border-t-slate-200">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-slate-100 text-slate-600 rounded-2xl flex items-center justify-center text-xl">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Logout</h3>
+                        <p class="text-xs text-slate-500">Sign out of this session</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="px-5 py-2 bg-slate-100 text-slate-600 rounded-xl font-bold text-sm hover:bg-slate-900 hover:text-white transition-all">Logout</button>
+            </div>
+        </div>
+
+        <!-- Custom Notification Modal -->
+        <div id="modal-overlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-6">
+            <div class="bg-white rounded-[2.5rem] p-8 max-w-sm w-full shadow-2xl text-center scale-in">
+                <div id="modal-icon" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-3xl mb-6"></div>
+                <h2 id="modal-title" class="text-2xl font-black text-slate-900 mb-2">Notice</h2>
+                <p id="modal-message" class="text-slate-500 mb-8"></p>
+                <div id="modal-actions" class="flex flex-col gap-3">
+                    <!-- Buttons injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Custom UI Modal Logic instead of alert()
+        function showModal(config) {
+            const overlay = document.getElementById('modal-overlay');
+            const title = document.getElementById('modal-title');
+            const msg = document.getElementById('modal-message');
+            const icon = document.getElementById('modal-icon');
+            const actions = document.getElementById('modal-actions');
+
+            title.innerText = config.title;
+            msg.innerText = config.message;
+            icon.className = `w-20 h-20 mx-auto rounded-full flex items-center justify-center text-3xl mb-6 ${config.iconBg} ${config.iconColor}`;
+            icon.innerHTML = `<i class="${config.icon}"></i>`;
+            
+            actions.innerHTML = '';
+            config.buttons.forEach(btn => {
+                const b = document.createElement('button');
+                b.className = `w-full py-3 rounded-2xl font-bold transition-all ${btn.class}`;
+                b.innerText = btn.text;
+                b.onclick = () => {
+                    overlay.classList.add('hidden');
+                    if (btn.action) btn.action();
+                };
+                actions.appendChild(b);
+            });
+
+            overlay.classList.remove('hidden');
+        }
+
+        function changeUsername() {
+            const newName = prompt("Enter new username:", localStorage.getItem('lexiiwise_name') || "Learner");
+            if (newName && newName.trim() !== "") {
+                localStorage.setItem('lexiiwise_name', newName.trim());
+                // Update local UI immediately
+                if (typeof updateUserInfo === 'function') updateUserInfo();
+                
+                showModal({
+                    title: "Success!",
+                    message: `Username updated to ${newName}. This will be reflected across your account.`,
+                    icon: "fas fa-check",
+                    iconBg: "bg-teal-100",
+                    iconColor: "text-teal-600",
+                    buttons: [{ text: "Awesome", class: "bg-teal-500 text-white" }]
+                });
+            }
+        }
+
+        function resetProgress() {
+            showModal({
+                title: "Are you sure?",
+                message: "This will set your XP back to 0. You will be redirected to the Home page to see the changes.",
+                icon: "fas fa-exclamation-triangle",
+                iconBg: "bg-amber-100",
+                iconColor: "text-amber-600",
+                buttons: [
+                    { 
+                        text: "Yes, Reset and Go Home", 
+                        class: "bg-amber-500 text-white",
+                        action: () => {
+                            localStorage.setItem('lexiiwise_xp', 0);
+                            // Redirect to home where updateUserInfo() will pick up the new 0 value
+                            location.href = 'home.html';
+                        }
+                    },
+                    { text: "Cancel", class: "bg-slate-100 text-slate-600" }
+                ]
+            });
+        }
+
+        function deleteAccount() {
+            showModal({
+                title: "Delete Everything?",
+                message: "This will remove your username, XP, and profile settings forever. You will be taken back to the starting page.",
+                icon: "fas fa-skull-crossbones",
+                iconBg: "bg-rose-100",
+                iconColor: "text-rose-600",
+                buttons: [
+                    { 
+                        text: "Delete My Data", 
+                        class: "bg-rose-600 text-white",
+                        action: () => {
+                            localStorage.clear();
+                            // Redirect to index.html 
+                            location.href = 'index.html';
+                        }
+                    },
+                    { text: "Cancel", class: "bg-slate-100 text-slate-600" }
+                ]
+            });
+        }
+
+        function logout() {
+            showModal({
+                title: "Logging Out?",
+                message: "You will be returned to the landing screen.",
+                icon: "fas fa-sign-out-alt",
+                iconBg: "bg-slate-100",
+                iconColor: "text-slate-600",
+                buttons: [
+                    { 
+                        text: "Logout", 
+                        class: "bg-slate-900 text-white",
+                        action: () => {
+                            location.href = 'index.html';
+                        }
+                    },
+                    { text: "Stay Logged In", class: "bg-slate-100 text-slate-600" }
+                ]
+            });
+        }
+
+        window.onload = () => {
+            if (typeof updateUserInfo === 'function') updateUserInfo();
+        };
+    </script>
+</body>
+</html>

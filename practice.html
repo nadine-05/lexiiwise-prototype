@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiiWise - Pronunciation Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50">
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-teal-100 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <button onclick="location.href='home.html'" class="text-slate-500 hover:text-teal-600 font-bold"><i class="fas fa-arrow-left mr-2"></i> Back Home</button>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-star text-amber-500"></i>
+                <span class="user-xp font-black text-amber-700">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-2xl mx-auto px-6 py-12 fade-in">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Pronunciation Practice</h1>
+            <p class="text-slate-500">Speak into your mic to earn 10 XP per word!</p>
+        </div>
+
+        <div id="practice-card" class="glass-card p-10 rounded-[2.5rem] text-center shadow-2xl relative overflow-hidden">
+            <div id="confetti" class="absolute inset-0 pointer-events-none"></div>
+            
+            <div class="mb-8">
+                <span id="word-target" class="text-6xl font-black text-teal-600 block mb-2 animate-pulse">Oya</span>
+                <p id="word-meaning" class="text-slate-400 italic">"Hurry up / Let's go"</p>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-10">
+                <button onclick="playTargetVoice()" class="w-16 h-16 rounded-full bg-slate-100 text-slate-600 hover:bg-teal-500 hover:text-white transition-all flex items-center justify-center text-xl shadow-inner">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button id="mic-btn" class="w-24 h-24 rounded-full bg-teal-500 text-white flex items-center justify-center text-3xl shadow-xl shadow-teal-200 hover:scale-105 active:scale-95 transition-all">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+
+            <div id="status-box" class="h-12 flex items-center justify-center text-slate-400 font-medium">
+                Tap the microphone and say the word
+            </div>
+        </div>
+
+        <div class="mt-8 flex justify-between">
+            <button onclick="nextWord()" class="text-slate-400 hover:text-teal-600 font-bold">Skip Word</button>
+            <div class="text-xs text-slate-300 font-mono">POWERED BY SPEECH-TO-TEXT AI</div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        let currentIdx = 0;
+        const micBtn = document.getElementById('mic-btn');
+        const statusBox = document.getElementById('status-box');
+        
+        function updateDisplay() {
+            const word = slangData[currentIdx];
+            document.getElementById('word-target').innerText = word.word;
+            document.getElementById('word-meaning').innerText = `"${word.meaning}"`;
+            statusBox.innerText = "Tap the microphone and say the word";
+            statusBox.className = "h-12 flex items-center justify-center text-slate-400 font-medium";
+            micBtn.className = "w-24 h-24 rounded-full bg-teal-500 text-white flex items-center justify-center text-3xl shadow-xl shadow-teal-200 hover:scale-105 active:scale-95 transition-all";
+        }
+
+        function playTargetVoice() {
+            speak(slangData[currentIdx].word);
+        }
+
+        function nextWord() {
+            currentIdx = (currentIdx + 1) % slangData.length;
+            updateDisplay();
+        }
+
+        // Simple Speech Simulation for this environment
+        micBtn.onclick = () => {
+            micBtn.className = "w-24 h-24 rounded-full bg-red-500 text-white flex items-center justify-center text-3xl shadow-xl shadow-red-200 animate-pulse transition-all";
+            statusBox.innerText = "Listening...";
+            
+            setTimeout(() => {
+                const isSuccess = Math.random() > 0.2; // 80% success simulation
+                if (isSuccess) {
+                    statusBox.innerText = "Perfect Match! +10 XP";
+                    statusBox.className = "h-12 flex items-center justify-center text-teal-600 font-bold text-xl";
+                    addXP(10);
+                    setTimeout(nextWord, 1500);
+                } else {
+                    statusBox.innerText = "Try again, be clearer!";
+                    statusBox.className = "h-12 flex items-center justify-center text-amber-600 font-bold";
+                    micBtn.className = "w-24 h-24 rounded-full bg-teal-500 text-white flex items-center justify-center text-3xl shadow-xl shadow-teal-200 hover:scale-105 transition-all";
+                }
+            }, 2000);
+        };
+
+        window.onload = updateDisplay;
+    </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiiWise - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-teal-100 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="location.href='home.html'">
+                <div class="w-10 h-10 bg-teal-500 rounded-xl flex items-center justify-center text-white shadow-lg"><i class="fas fa-graduation-cap"></i></div>
+                <span class="text-xl font-bold text-teal-900">LexiiWise</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="home.html" class="nav-link active">Home</a>
+                <a href="contactus.html" class="nav-link">Contact Support</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-1 bg-amber-50 px-3 py-1 rounded-full border border-amber-100">
+                    <i class="fas fa-star text-amber-500"></i>
+                    <span class="user-xp font-bold text-amber-700 text-sm">0</span>
+                </div>
+                <a href="profile.html" class="nav-link"><img src="" class="user-avatar w-10 h-10 rounded-full border-2 border-teal-500" alt="Avatar"></a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-10 fade-in">
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-teal-600 to-teal-400 rounded-3xl p-8 md:p-12 text-white shadow-2xl mb-12 relative overflow-hidden">
+            <div class="relative z-10 md:w-2/3">
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Welcome back, <span class="user-name">Learner</span>!</h1>
+                <p class="text-teal-50 text-lg mb-8">Ready to master Nigerian communication? Earn XP by practicing your pronunciation today!</p>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <!-- Nav Cards -->
+            <div class="glass-card p-8 rounded-3xl cursor-pointer" onclick="location.href='lessons.html'">
+                <div class="w-14 h-14 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-2xl mb-10">
+                    <i class="fas fa-pencil"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Lessons</h3>
+                <p class="text-slate-500">Structured curriculum for academic and social adaptation.</p>
+            </div>
+            <div class="glass-card p-8 rounded-3xl cursor-pointer" onclick="location.href='dict.html'">
+                <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-10">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Dictionary</h3>
+                <p class="text-slate-500">Search over 25+ essential Nigerian slang terms.</p>
+            </div>
+        </div>
+
+        <!-- Dynamic Culture Fact Section -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <i class="fas fa-lightbulb text-teal-500"></i> Did You Know?
+            </h2>
+            <div id="culture-fact-container" class="bg-gradient-to-br from-indigo-50 to-teal-50 border border-teal-100 p-8 rounded-[2.5rem] relative min-h-[160px] flex flex-col justify-center transition-all duration-500">
+                <div id="fact-content" class="transition-opacity duration-300">
+                    <h4 id="fact-title" class="font-black text-indigo-900 text-xl mb-2">Respect for Elders</h4>
+                    <p id="fact-text" class="text-indigo-700 text-md leading-relaxed">In Nigerian culture, age is highly revered. Always greet elders first and consider using titles like 'Ma' or 'Sir' even in casual academic settings.</p>
+                </div>
+                <button onclick="rotateFact()" class="absolute bottom-4 right-4 text-teal-600 hover:text-teal-800 font-bold text-sm flex items-center gap-2">
+                    Next Fact <i class="fas fa-arrow-right"></i>
+                </button>
+                <div class="absolute top-4 right-6 opacity-10 text-6xl text-indigo-900">
+                    <i class="fas fa-quote-right"></i>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        const cultureFacts = [
+            {
+                title: "Respect for Elders",
+                text: "In Nigerian culture, age is highly revered. Always greet elders first and consider using titles like 'Ma' or 'Sir' even in casual academic settings at Nile University."
+            },
+            {
+                title: "Using the Right Hand",
+                text: "Always use your right hand when giving or receiving items, and when eating. Using the left hand is often considered impolite in social settings."
+            },
+            {
+                title: "Naira Notes Etiquette",
+                text: "When celebrating, it's common to 'spray' money, but avoid stepping on currency notes, as it is seen as a sign of disrespect toward the national currency."
+            },
+            {
+                title: "Greetings are Mandatory",
+                text: "In Nigeria, walking past someone without a greeting is often seen as cold. A simple 'Good morning' or 'How far?' goes a long way in building rapport."
+            },
+            { 
+                title: "Nollywood", text: "Nigeria has the 2nd largest film industry in the world!" 
+            },
+            { 
+                title: "Jollof Wars", text: "A friendly rivalry over who makes the best Jollof rice." 
+            },
+            { 
+                title: "Language Diversity", text: "Over 500 indigenous languages are spoken in Nigeria." 
+            },
+            { 
+                title: "Literature Hub", text: "Wole Soyinka was the first African to win the Nobel Prize in Literature." 
+            },
+            { 
+                title: "Age-Old Dyeing", text: "The Kofar Mata dye pits in Kano were established in 1498." 
+            }
+
+        ];
+
+        let currentFactIndex = 0;
+
+        function rotateFact() {
+            const content = document.getElementById('fact-content');
+            const title = document.getElementById('fact-title');
+            const text = document.getElementById('fact-text');
+            
+            content.style.opacity = '0';
+            
+            setTimeout(() => {
+                currentFactIndex = (currentFactIndex + 1) % cultureFacts.length;
+                title.innerText = cultureFacts[currentFactIndex].title;
+                text.innerText = cultureFacts[currentFactIndex].text;
+                content.style.opacity = '1';
+            }, 300);
+        }
+
+        // Auto-rotate every 10 seconds
+        setInterval(rotateFact, 10000);
+    </script>
+</body>
+</html>

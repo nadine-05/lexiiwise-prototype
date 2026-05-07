@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiiWise - Contact Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-teal-100 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="location.href='home.html'">
+                <div class="w-10 h-10 bg-teal-500 rounded-xl flex items-center justify-center text-white shadow-lg"><i class="fas fa-graduation-cap"></i></div>
+                <span class="text-xl font-bold text-teal-900">LexiiWise</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="lessons.html" class="nav-link">Lessons</a>
+                <a href="dict.html" class="nav-link">Slang Dictionary</a>
+                <a href="contactus.html" class="nav-link active">Contact Support</a>
+            </div>
+           <a href="profile.html" class="nav-link"><img src="" class="user-avatar w-10 h-10 rounded-full border-2 border-teal-500" alt="Avatar"></a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-10 fade-in">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-4xl font-extrabold mb-6">Need Support?</h1>
+                <p class="text-slate-500 text-lg mb-8">Our IT department tutors are here to assist.</p>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4"><i class="fas fa-envelope text-teal-500"></i> support@lexiiwise.com</div>
+                    <div class="flex items-center gap-4"><i class="fas fa-map-marker-alt text-teal-500"></i> Nile University, Abuja</div>
+                </div>
+            </div>
+            <div class="glass-card p-8 rounded-3xl">
+                <form onsubmit="event.preventDefault(); alert('Message sent!'); location.href='home.html';" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold mb-1">Name</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1">Email</label>
+                        <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1">Message</label>
+                        <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-primary py-4 rounded-xl">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
